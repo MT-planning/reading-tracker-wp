@@ -29,7 +29,7 @@ class MTP_RT_Meta_Box {
 		foreach ( array_keys( MTP_RT_Options::selectable_post_types() ) as $pt ) {
 			add_meta_box(
 				'mtp-reading-tracker',
-				__( 'Reading Tracker', 'reading-tracker' ),
+				__( 'Reading Tracker', 'mtp-reading-tracker' ),
 				array( __CLASS__, 'render' ),
 				$pt,
 				'side',
@@ -46,12 +46,12 @@ class MTP_RT_Meta_Box {
 	public static function render( $post ) {
 		$value   = get_post_meta( $post->ID, MTP_RT_Frontend::META_KEY, true );
 		$choices = array(
-			''     => __( 'Follow the site setting', 'reading-tracker' ),
-			'show' => __( 'Show the reading guide', 'reading-tracker' ),
-			'hide' => __( 'Hide the reading guide', 'reading-tracker' ),
+			''     => __( 'Follow the site setting', 'mtp-reading-tracker' ),
+			'show' => __( 'Show the reading guide', 'mtp-reading-tracker' ),
+			'hide' => __( 'Hide the reading guide', 'mtp-reading-tracker' ),
 		);
 		wp_nonce_field( 'mtp_rt_save_' . $post->ID, self::NONCE );
-		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Reading guide on this page', 'reading-tracker' ) . '</legend>';
+		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Reading guide on this page', 'mtp-reading-tracker' ) . '</legend>';
 		foreach ( $choices as $v => $label ) {
 			printf(
 				'<label style="display:block;margin:.3em 0"><input type="radio" name="mtp_rt_visibility" value="%1$s" %2$s> %3$s</label>',

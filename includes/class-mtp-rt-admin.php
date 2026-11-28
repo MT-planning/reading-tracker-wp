@@ -1,6 +1,6 @@
 <?php
 /**
- * Settings screen (Settings > Reading Tracker).
+ * Settings screen (Settings > MTP Reading Tracker).
  *
  * @package Reading_Tracker
  */
@@ -54,8 +54,8 @@ class MTP_RT_Admin {
 	 */
 	public static function add_page() {
 		add_options_page(
-			__( 'Reading Tracker', 'reading-tracker' ),
-			__( 'Reading Tracker', 'reading-tracker' ),
+			__( 'MTP Reading Tracker', 'mtp-reading-tracker' ),
+			__( 'MTP Reading Tracker', 'mtp-reading-tracker' ),
 			'manage_options',
 			self::PAGE,
 			array( __CLASS__, 'render_page' )
@@ -70,7 +70,7 @@ class MTP_RT_Admin {
 	 */
 	public static function action_links( $links ) {
 		$url = admin_url( 'options-general.php?page=' . self::PAGE );
-		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'reading-tracker' ) . '</a>' );
+		array_unshift( $links, '<a href="' . esc_url( $url ) . '">' . esc_html__( 'Settings', 'mtp-reading-tracker' ) . '</a>' );
 		return $links;
 	}
 
@@ -90,23 +90,23 @@ class MTP_RT_Admin {
 
 		add_settings_section(
 			'mtp_rt_display',
-			__( 'Display', 'reading-tracker' ),
+			__( 'Display', 'mtp-reading-tracker' ),
 			'__return_false',
 			self::PAGE
 		);
-		add_settings_field( 'display', __( 'Where to show', 'reading-tracker' ), array( __CLASS__, 'field_display' ), self::PAGE, 'mtp_rt_display' );
+		add_settings_field( 'display', __( 'Where to show', 'mtp-reading-tracker' ), array( __CLASS__, 'field_display' ), self::PAGE, 'mtp_rt_display' );
 		add_settings_field(
 			'position',
-			__( 'Button position', 'reading-tracker' ),
+			__( 'Button position', 'mtp-reading-tracker' ),
 			array( __CLASS__, 'field_position' ),
 			self::PAGE,
 			'mtp_rt_display',
 			array( 'label_for' => 'mtp_rt_position' )
 		);
-		add_settings_field( 'features', __( 'Features', 'reading-tracker' ), array( __CLASS__, 'field_features' ), self::PAGE, 'mtp_rt_display' );
+		add_settings_field( 'features', __( 'Features', 'mtp-reading-tracker' ), array( __CLASS__, 'field_features' ), self::PAGE, 'mtp_rt_display' );
 		add_settings_field(
 			'contentSelector',
-			__( 'Content area', 'reading-tracker' ),
+			__( 'Content area', 'mtp-reading-tracker' ),
 			array( __CLASS__, 'field_selector' ),
 			self::PAGE,
 			'mtp_rt_display',
@@ -115,13 +115,13 @@ class MTP_RT_Admin {
 
 		add_settings_section(
 			'mtp_rt_defaults',
-			__( 'Initial guide settings', 'reading-tracker' ),
+			__( 'Initial guide settings', 'mtp-reading-tracker' ),
 			array( __CLASS__, 'section_defaults' ),
 			self::PAGE
 		);
 		add_settings_field(
 			'gapPx',
-			__( 'Reading band size', 'reading-tracker' ),
+			__( 'Reading band size', 'mtp-reading-tracker' ),
 			array( __CLASS__, 'field_gap' ),
 			self::PAGE,
 			'mtp_rt_defaults',
@@ -129,7 +129,7 @@ class MTP_RT_Admin {
 		);
 		add_settings_field(
 			'gapColor',
-			__( 'Reading band color', 'reading-tracker' ),
+			__( 'Reading band color', 'mtp-reading-tracker' ),
 			array( __CLASS__, 'field_color' ),
 			self::PAGE,
 			'mtp_rt_defaults',
@@ -141,7 +141,7 @@ class MTP_RT_Admin {
 		);
 		add_settings_field(
 			'overlayColor',
-			__( 'Mask color', 'reading-tracker' ),
+			__( 'Mask color', 'mtp-reading-tracker' ),
 			array( __CLASS__, 'field_color' ),
 			self::PAGE,
 			'mtp_rt_defaults',
@@ -151,10 +151,10 @@ class MTP_RT_Admin {
 				'opacity'   => 'overlayOpacity',
 			)
 		);
-		add_settings_field( 'modes', __( 'Options', 'reading-tracker' ), array( __CLASS__, 'field_modes' ), self::PAGE, 'mtp_rt_defaults' );
+		add_settings_field( 'modes', __( 'Options', 'mtp-reading-tracker' ), array( __CLASS__, 'field_modes' ), self::PAGE, 'mtp_rt_defaults' );
 		add_settings_field(
 			'fontSizePercent',
-			__( 'Text size', 'reading-tracker' ),
+			__( 'Text size', 'mtp-reading-tracker' ),
 			array( __CLASS__, 'field_select' ),
 			self::PAGE,
 			'mtp_rt_defaults',
@@ -166,7 +166,7 @@ class MTP_RT_Admin {
 		);
 		add_settings_field(
 			'lineHeightPercent',
-			__( 'Line spacing', 'reading-tracker' ),
+			__( 'Line spacing', 'mtp-reading-tracker' ),
 			array( __CLASS__, 'field_select' ),
 			self::PAGE,
 			'mtp_rt_defaults',
@@ -178,7 +178,7 @@ class MTP_RT_Admin {
 		);
 		add_settings_field(
 			'fontFamily',
-			__( 'Font', 'reading-tracker' ),
+			__( 'Font', 'mtp-reading-tracker' ),
 			array( __CLASS__, 'field_font' ),
 			self::PAGE,
 			'mtp_rt_defaults',
@@ -227,7 +227,7 @@ class MTP_RT_Admin {
 	 * Description of the initial-settings section.
 	 */
 	public static function section_defaults() {
-		echo '<p>' . esc_html__( 'These are the values visitors see first. Each visitor can change them in the guide panel, and their own settings are saved in their browser.', 'reading-tracker' ) . '</p>';
+		echo '<p>' . esc_html__( 'These are the values visitors see first. Each visitor can change them in the guide panel, and their own settings are saved in their browser.', 'mtp-reading-tracker' ) . '</p>';
 	}
 
 	/**
@@ -237,14 +237,14 @@ class MTP_RT_Admin {
 		$o = MTP_RT_Options::get();
 		?>
 		<fieldset>
-			<legend class="screen-reader-text"><?php esc_html_e( 'Where to show', 'reading-tracker' ); ?></legend>
+			<legend class="screen-reader-text"><?php esc_html_e( 'Where to show', 'mtp-reading-tracker' ); ?></legend>
 			<label>
 				<input type="radio" name="<?php echo esc_attr( self::name( 'display' ) ); ?>" value="everywhere" <?php checked( $o['display'], 'everywhere' ); ?>>
-				<?php esc_html_e( 'All pages', 'reading-tracker' ); ?>
+				<?php esc_html_e( 'All pages', 'mtp-reading-tracker' ); ?>
 			</label><br>
 			<label>
 				<input type="radio" name="<?php echo esc_attr( self::name( 'display' ) ); ?>" value="post_types" <?php checked( $o['display'], 'post_types' ); ?>>
-				<?php esc_html_e( 'Only on single pages of these content types:', 'reading-tracker' ); ?>
+				<?php esc_html_e( 'Only on single pages of these content types:', 'mtp-reading-tracker' ); ?>
 			</label>
 			<p id="mtp_rt_post_types" style="margin-left:1.8em">
 				<?php foreach ( MTP_RT_Options::selectable_post_types() as $slug => $label ) : ?>
@@ -254,7 +254,7 @@ class MTP_RT_Admin {
 					</label>
 				<?php endforeach; ?>
 			</p>
-			<p class="description"><?php esc_html_e( 'You can also show or hide the guide on an individual post or page from its edit screen.', 'reading-tracker' ); ?></p>
+			<p class="description"><?php esc_html_e( 'You can also show or hide the guide on an individual post or page from its edit screen.', 'mtp-reading-tracker' ); ?></p>
 		</fieldset>
 		<?php
 	}
@@ -265,17 +265,17 @@ class MTP_RT_Admin {
 	public static function field_position() {
 		$o      = MTP_RT_Options::get();
 		$labels = array(
-			'bottom-right' => __( 'Bottom right', 'reading-tracker' ),
-			'bottom-left'  => __( 'Bottom left', 'reading-tracker' ),
-			'top-right'    => __( 'Top right', 'reading-tracker' ),
-			'top-left'     => __( 'Top left', 'reading-tracker' ),
+			'bottom-right' => __( 'Bottom right', 'mtp-reading-tracker' ),
+			'bottom-left'  => __( 'Bottom left', 'mtp-reading-tracker' ),
+			'top-right'    => __( 'Top right', 'mtp-reading-tracker' ),
+			'top-left'     => __( 'Top left', 'mtp-reading-tracker' ),
 		);
 		echo '<select id="mtp_rt_position" name="' . esc_attr( self::name( 'position' ) ) . '">';
 		foreach ( $labels as $value => $label ) {
 			echo '<option value="' . esc_attr( $value ) . '"' . selected( $o['position'], $value, false ) . '>' . esc_html( $label ) . '</option>';
 		}
 		echo '</select>';
-		echo '<p class="description">' . esc_html__( 'Corner of the screen where the guide button appears.', 'reading-tracker' ) . '</p>';
+		echo '<p class="description">' . esc_html__( 'Corner of the screen where the guide button appears.', 'mtp-reading-tracker' ) . '</p>';
 	}
 
 	/**
@@ -284,13 +284,13 @@ class MTP_RT_Admin {
 	public static function field_features() {
 		$o      = MTP_RT_Options::get();
 		$labels = array(
-			'closeButton' => __( 'Show a "Hide guide" button at the top of the screen while the guide is on', 'reading-tracker' ),
-			'shortcuts'   => __( 'Enable keyboard shortcuts (Alt + Shift + G / F, Esc)', 'reading-tracker' ),
-			'persist'     => __( "Remember each visitor's settings in their browser", 'reading-tracker' ),
-			'resume'      => __( 'Keep the guide on when the visitor moves to another page in the same tab', 'reading-tracker' ),
-			'fontPicker'  => __( 'Let visitors choose from fonts installed on their device (supported browsers only)', 'reading-tracker' ),
+			'closeButton' => __( 'Show a "Hide guide" button at the top of the screen while the guide is on', 'mtp-reading-tracker' ),
+			'shortcuts'   => __( 'Enable keyboard shortcuts (Alt + Shift + G / F, Esc)', 'mtp-reading-tracker' ),
+			'persist'     => __( "Remember each visitor's settings in their browser", 'mtp-reading-tracker' ),
+			'resume'      => __( 'Keep the guide on when the visitor moves to another page in the same tab', 'mtp-reading-tracker' ),
+			'fontPicker'  => __( 'Let visitors choose from fonts installed on their device (supported browsers only)', 'mtp-reading-tracker' ),
 		);
-		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Features', 'reading-tracker' ) . '</legend>';
+		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Features', 'mtp-reading-tracker' ) . '</legend>';
 		foreach ( $labels as $key => $label ) {
 			printf(
 				'<label><input type="checkbox" name="%1$s" value="1" %2$s> %3$s</label><br>',
@@ -312,10 +312,10 @@ class MTP_RT_Admin {
 			esc_attr( self::name( 'contentSelector' ) ),
 			esc_attr( $o['contentSelector'] )
 		);
-		echo '<p class="description">' . esc_html__( 'CSS selector of the area where line spacing and font changes apply. Limiting it to the post content keeps the layout from breaking. Leave empty to apply to the whole page.', 'reading-tracker' ) . '<br>';
+		echo '<p class="description">' . esc_html__( 'CSS selector of the area where line spacing and font changes apply. Limiting it to the post content keeps the layout from breaking. Leave empty to apply to the whole page.', 'mtp-reading-tracker' ) . '<br>';
 		printf(
 			/* translators: %s: example CSS selector. */
-			esc_html__( 'Example: %s', 'reading-tracker' ),
+			esc_html__( 'Example: %s', 'mtp-reading-tracker' ),
 			'<code>.entry-content, .wp-block-post-content</code>'
 		);
 		echo '</p>';
@@ -336,7 +336,7 @@ class MTP_RT_Admin {
 		echo '<p class="description">' . esc_html(
 			sprintf(
 				/* translators: 1: minimum, 2: maximum (pixels). */
-				__( 'Height of the band (width in vertical writing mode). %1$d–%2$d px.', 'reading-tracker' ),
+				__( 'Height of the band (width in vertical writing mode). %1$d–%2$d px.', 'mtp-reading-tracker' ),
 				MTP_RT_Options::GAP_MIN,
 				MTP_RT_Options::GAP_MAX
 			)
@@ -358,7 +358,7 @@ class MTP_RT_Admin {
 		);
 		printf(
 			'<label>%1$s <input type="number" class="small-text" name="%2$s" value="%3$d" min="0" max="100" step="1"> %%</label>',
-			esc_html__( 'Opacity', 'reading-tracker' ),
+			esc_html__( 'Opacity', 'mtp-reading-tracker' ),
 			esc_attr( self::name( $args['opacity'] ) ),
 			(int) $o[ $args['opacity'] ]
 		);
@@ -370,10 +370,10 @@ class MTP_RT_Admin {
 	public static function field_modes() {
 		$o      = MTP_RT_Options::get();
 		$labels = array(
-			'blendMultiply'   => __( 'Sharper text (overlay the guide with multiply blending)', 'reading-tracker' ),
-			'verticalWriting' => __( 'Vertical writing mode', 'reading-tracker' ),
+			'blendMultiply'   => __( 'Sharper text (overlay the guide with multiply blending)', 'mtp-reading-tracker' ),
+			'verticalWriting' => __( 'Vertical writing mode', 'mtp-reading-tracker' ),
 		);
-		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Options', 'reading-tracker' ) . '</legend>';
+		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Options', 'mtp-reading-tracker' ) . '</legend>';
 		foreach ( $labels as $key => $label ) {
 			printf(
 				'<label><input type="checkbox" name="%1$s" value="1" %2$s> %3$s</label><br>',
@@ -395,10 +395,10 @@ class MTP_RT_Admin {
 		printf( '<select id="mtp_rt_%1$s" name="%2$s">', esc_attr( $args['key'] ), esc_attr( self::name( $args['key'] ) ) );
 		foreach ( $args['choices'] as $pct ) {
 			if ( 100 === $pct ) {
-				$label = __( '1x (default)', 'reading-tracker' );
+				$label = __( '1x (default)', 'mtp-reading-tracker' );
 			} else {
 				/* translators: %s: scale factor such as 1.5 or 2. */
-				$label = sprintf( __( '%sx', 'reading-tracker' ), number_format_i18n( $pct / 100, 0 === $pct % 100 ? 0 : 1 ) );
+				$label = sprintf( __( '%sx', 'mtp-reading-tracker' ), number_format_i18n( $pct / 100, 0 === $pct % 100 ? 0 : 1 ) );
 			}
 			printf(
 				'<option value="%1$d"%2$s>%3$s</option>',
@@ -419,8 +419,8 @@ class MTP_RT_Admin {
 			'<input type="text" class="regular-text" id="mtp_rt_fontFamily" name="%1$s" value="%2$s" placeholder="%3$s">',
 			esc_attr( self::name( 'fontFamily' ) ),
 			esc_attr( $o['fontFamily'] ),
-			esc_attr__( 'e.g. BIZ UDPGothic', 'reading-tracker' )
+			esc_attr__( 'e.g. BIZ UDPGothic', 'mtp-reading-tracker' )
 		);
-		echo '<p class="description">' . esc_html__( "Leave empty to keep the site's font. The font must be installed on the visitor's device or loaded by your theme.", 'reading-tracker' ) . '</p>';
+		echo '<p class="description">' . esc_html__( "Leave empty to keep the site's font. The font must be installed on the visitor's device or loaded by your theme.", 'mtp-reading-tracker' ) . '</p>';
 	}
 }

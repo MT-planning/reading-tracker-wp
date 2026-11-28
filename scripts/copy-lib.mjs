@@ -16,11 +16,11 @@ for (const f of files) {
 }
 console.log(`Copied @mt-planning/reading-tracker v${version} to assets/js/`);
 
-const main = readFileSync(join(root, "reading-tracker.php"), "utf8");
+const main = readFileSync(join(root, "mtp-reading-tracker.php"), "utf8");
 const m = main.match(/define\(\s*'MTP_RT_LIB_VERSION',\s*'([^']+)'/);
 if (!m || m[1] !== version) {
   console.error(
-    `MTP_RT_LIB_VERSION in reading-tracker.php is ${m ? m[1] : "missing"}; update it to ${version}.`
+    `MTP_RT_LIB_VERSION in mtp-reading-tracker.php is ${m ? m[1] : "missing"}; update it to ${version}.`
   );
   process.exitCode = 1;
 }

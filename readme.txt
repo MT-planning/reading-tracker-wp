@@ -1,4 +1,4 @@
-=== Reading Tracker ===
+=== MTP Reading Tracker – Reading Guide for Dyslexia ===
 Contributors: junyabuki
 Tags: accessibility, reading, reading guide, dyslexia, a11y
 Requires at least: 6.3
@@ -8,11 +8,11 @@ Stable tag: 0.1.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Adds a reading guide to your site: visitors can dim the page and keep a reading band that follows the pointer.
+Helps visitors with dyslexia and other reading difficulties keep their place: the page is dimmed except for a reading band that follows the pointer.
 
 == Description ==
 
-Reading Tracker adds a small button to your site. Visitors who find long text hard to follow can turn on a reading guide: the page is dimmed except for a band that follows the mouse pointer or finger, so they can keep their place line by line.
+MTP Reading Tracker adds a small button to your site. Visitors who find long text hard to follow – for example people with dyslexia, attention difficulties or low vision – can turn on a reading guide: the page is dimmed except for a band that follows the mouse pointer or finger, so they can keep their place line by line.
 
 Visitors can adjust the guide from its panel:
 
@@ -22,7 +22,7 @@ Visitors can adjust the guide from its panel:
 * Text size, line spacing and font of the post content
 * Keyboard shortcuts: Alt + Shift + G (show / hide), Alt + Shift + F (full screen), Esc (hide)
 
-As the site owner you can choose, under Settings > Reading Tracker:
+As the site owner you can choose, under Settings > MTP Reading Tracker:
 
 * Where the guide is available: all pages, or only single pages of selected content types
 * Per post / page override: show or hide the guide from the edit screen
@@ -41,9 +41,9 @@ This plugin bundles [@mt-planning/reading-tracker](https://github.com/MT-plannin
 
 == Installation ==
 
-1. Install the plugin from Plugins > Add New, or upload the `reading-tracker` folder to `/wp-content/plugins/`.
+1. Install the plugin from Plugins > Add New, or upload the `mtp-reading-tracker` folder to `/wp-content/plugins/`.
 2. Activate the plugin.
-3. Adjust the settings under Settings > Reading Tracker if needed.
+3. Adjust the settings under Settings > MTP Reading Tracker if needed.
 
 == Frequently Asked Questions ==
 
@@ -63,4 +63,3 @@ Use the `mtp_rt_enabled` filter (return `false` to disable it on the current req
 
 = 0.1.0 =
 * First release. Bundles @mt-planning/reading-tracker 0.1.1.
-* Includes a Japanese translation of the settings screen.
