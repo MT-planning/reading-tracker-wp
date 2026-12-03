@@ -1,0 +1,131 @@
+# Translation of Plugins - MTP Reading Tracker – Reading Guide for Dyslexia - Stable Readme (latest release) in Japanese
+# This file is distributed under the same license as the Plugins - MTP Reading Tracker – Reading Guide for Dyslexia - Stable Readme (latest release) package.
+msgid ""
+msgstr ""
+"PO-Revision-Date: +0000\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+"X-Generator: GlotPress/4.1.0\n"
+"Language: ja_JP\n"
+"Project-Id-Version: Plugins - MTP Reading Tracker – Reading Guide for Dyslexia - Stable Readme (latest release)\n"
+
+#. Short description.
+#, gp-priority: high
+msgid "Helps visitors with dyslexia and other reading difficulties keep their place: the page is dimmed except for a reading band that follows the pointer."
+msgstr "読みたい行の周りを隠すことで、集中しやすく疲れにくい読字環境を手軽に作ることができます。ディスレクシア（読字障害）や視覚過敏などで読むのがつらい方、ADHD／ASD などで集中が続きにくい方の利用も想定しています。"
+
+#. Plugin name.
+#, gp-priority: high
+msgid "MTP Reading Tracker – Reading Guide for Dyslexia"
+msgstr "MTP リーディングトラッカー – 集中して読める読字サポートツール"
+
+#. Found in faq paragraph.
+msgid "Use the <code>mtp_rt_enabled</code> filter (return <code>false</code> to disable it on the current request), and the <code>mtp_rt_library_options</code> filter to change the options passed to <code>ReadingTracker.init()</code>."
+msgstr "<code>mtp_rt_enabled</code> フィルターを使います（<code>false</code> を返すと、そのリクエストではガイドを読み込みません）。<code>ReadingTracker.init()</code> に渡すオプションは、<code>mtp_rt_library_options</code> フィルターで変更できます。"
+
+#. Found in faq paragraph.
+msgid "By default, line spacing and font changes apply to the whole page. Set \"Content area\" to a selector that matches only your post content, for example <code>.entry-content, .wp-block-post-content</code>, which fits most classic and block themes."
+msgstr "初期設定では、行間とフォントの変更はページ全体にかかります。「本文の範囲」に投稿の本文だけに一致するセレクターを指定してください。たとえば <code>.entry-content, .wp-block-post-content</code> は、多くのクラシックテーマとブロックテーマで使えます。"
+
+#. Found in faq paragraph.
+msgid "The text size is changed by scaling the root font size (<code>html { font-size }</code>). If your theme sets font sizes in fixed <code>px</code>, the text will not get larger."
+msgstr "文字サイズは、ルートのフォントサイズ（<code>html { font-size }</code>）を変えることで大きくしています。テーマがフォントサイズを <code>px</code> で固定している場合、文字は大きくなりません。"
+
+#. Found in faq header.
+msgid "Can I control where the guide appears from code?"
+msgstr "ガイドを表示する場所をコードで制御できますか？"
+
+#. Found in faq header.
+msgid "The layout breaks when line spacing or font is changed."
+msgstr "行間やフォントを変えるとレイアウトが崩れます。"
+
+#. Found in faq header.
+msgid "Text size does not change."
+msgstr "文字サイズが変わりません。"
+
+#. Found in installation list item.
+msgid "Adjust the settings under Settings &gt; MTP Reading Tracker if needed."
+msgstr "必要に応じて、設定 &gt; MTP Reading Tracker で設定を変更します。"
+
+#. Found in installation list item.
+msgid "Activate the plugin."
+msgstr "プラグインを有効化します。"
+
+#. Found in installation list item.
+msgid "Install the plugin from Plugins &gt; Add New, or upload the <code>mtp-reading-tracker</code> folder to <code>/wp-content/plugins/</code>."
+msgstr "プラグイン &gt; 新規プラグインを追加 からインストールするか、<code>mtp-reading-tracker</code> フォルダーを <code>/wp-content/plugins/</code> にアップロードします。"
+
+#. Found in description paragraph.
+msgid "This plugin bundles <a href=\"https://github.com/MT-planning/reading-tracker\">@mt-planning/reading-tracker</a> (MIT License, © MT-planning, Ltd.). <code>assets/js/reading-tracker.js</code> is its unminified source build; <code>assets/js/reading-tracker.min.js</code> is the minified version that is loaded on the front end."
+msgstr "このプラグインには <a href=\"https://github.com/MT-planning/reading-tracker\">@mt-planning/reading-tracker</a>（MIT ライセンス、© MT-planning, Ltd.）を同梱しています。<code>assets/js/reading-tracker.js</code> は圧縮していないソースのビルド、<code>assets/js/reading-tracker.min.js</code> はフロントエンドで読み込む圧縮版です。"
+
+#. Found in description paragraph.
+msgid "This plugin does not collect personal data, does not use cookies and does not send anything to external servers. Visitors' own guide settings are stored only in their browser (localStorage and sessionStorage)."
+msgstr "このプラグインは個人情報を収集せず、Cookie も使わず、外部のサーバーに何も送信しません。訪問者が変えたガイドの設定は、その訪問者のブラウザー（localStorage と sessionStorage）にだけ保存されます。"
+
+#. Found in description paragraph.
+msgid "The guide is drawn in its own Shadow DOM, so it does not interfere with your theme's styles. The script is bundled with the plugin; nothing is loaded from external servers."
+msgstr "ガイドは独自の Shadow DOM の中に描かれるので、テーマのスタイルと干渉しません。スクリプトはプラグインに同梱しており、外部のサーバーからは何も読み込みません。"
+
+#. Found in description paragraph.
+msgid "As the site owner you can choose, under Settings &gt; MTP Reading Tracker:"
+msgstr "サイトの運営者は、設定 &gt; MTP Reading Tracker で次の設定が可能です。"
+
+#. Found in description paragraph.
+msgid "Visitors can adjust the guide from its panel:"
+msgstr "訪問者は、設定パネルから次の調整を行うことができます。"
+
+#. Found in description paragraph.
+msgid "MTP Reading Tracker adds a small button to your site. Visitors who find long text hard to follow – for example people with dyslexia, attention difficulties or low vision – can turn on a reading guide: the page is dimmed except for a band that follows the mouse pointer or finger, so they can keep their place line by line."
+msgstr "MTP リーディングトラッカーは、サイトに設置されるボタンをクリックすることで読字ガイドを表示することができます。ディスレクシアの方、集中を保つのが難しい方、視力の弱い方など、長い文章を目で追うのが難しい方をサポートすることができます。読字ガイドの周りが暗くなるため、1行ずつ読んでいる場所を見失わずに読み進めることができます。"
+
+#. Found in description list item.
+msgid "The initial guide settings visitors see first"
+msgstr "読字ガイドの初期設定"
+
+#. Found in description list item.
+msgid "Button position, which features are available, and the content area that text changes apply to"
+msgstr "ボタンの位置、使える機能、文字の変更をかける範囲"
+
+#. Found in description list item.
+msgid "Per post / page override: show or hide the guide from the edit screen"
+msgstr "投稿・固定ページごとの上書き: 編集画面からガイドを表示または非表示にすることができます"
+
+#. Found in description list item.
+msgid "Where the guide is available: all pages, or only single pages of selected content types"
+msgstr "ガイドを表示する場所: すべてのページ、または選んだ投稿タイプの個別ページのみ"
+
+#. Found in description list item.
+msgid "Keyboard shortcuts: Alt + Shift + G (show / hide), Alt + Shift + F (full screen), Esc (hide)"
+msgstr "キーボードショートカット: Alt + Shift + G（表示／終了）、Alt + Shift + F（全画面）、Esc（終了）"
+
+#. Found in description list item.
+msgid "Text size, line spacing and font of the post content"
+msgstr "文字サイズ・行間・フォント"
+
+#. Found in description list item.
+msgid "Vertical writing mode (for Japanese vertical text)"
+msgstr "縦書きモード（日本語の縦書きの文章用）"
+
+#. Found in description list item.
+msgid "\"Sharper text\" mode (multiply blending)"
+msgstr "「文字くっきり」モード（乗算で重ねる）"
+
+#. Found in description list item.
+msgid "Height and color of the reading band, color and opacity of the mask"
+msgstr "読字ガイドの高さと色、マスクの色と不透明度"
+
+#. Found in description header.
+msgid "Third-party library"
+msgstr "サードパーティのライブラリ"
+
+#. Found in description header.
+msgid "Privacy"
+msgstr "プライバシー"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "First release. Bundles @mt-planning/reading-tracker 0.1.1."
+msgstr "最初のリリース。@mt-planning/reading-tracker 0.1.1 を同梱。"
