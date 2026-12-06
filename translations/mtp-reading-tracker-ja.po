@@ -83,7 +83,7 @@ msgstr "フォント"
 
 #: includes/class-mtp-rt-admin.php:230
 msgid "These are the values visitors see first. Each visitor can change them in the guide panel, and their own settings are saved in their browser."
-msgstr "訪問者が最初に使うときの値です。訪問者はガイドのパネルで自由に変更でき、変更した設定はその人のブラウザに保存されます。"
+msgstr "訪問者が最初に使うときの値です。訪問者はガイドのパネルで自由に変更でき、変更した設定はその人のブラウザーに保存されます。"
 
 #: includes/class-mtp-rt-admin.php:243
 msgid "All pages"
@@ -95,7 +95,7 @@ msgstr "次の投稿タイプの個別ページだけ:"
 
 #: includes/class-mtp-rt-admin.php:257
 msgid "You can also show or hide the guide on an individual post or page from its edit screen."
-msgstr "投稿・固定ページごとの表示／非表示は、それぞれの編集画面でも設定できます。"
+msgstr "投稿・固定ページごとの表示 / 非表示は、それぞれの編集画面でも設定できます。"
 
 #: includes/class-mtp-rt-admin.php:268
 msgid "Bottom right"
@@ -123,11 +123,11 @@ msgstr "ガイドの表示中、画面上部に「ガイドを終了」ボタン
 
 #: includes/class-mtp-rt-admin.php:288
 msgid "Enable keyboard shortcuts (Alt + Shift + G / F, Esc)"
-msgstr "キーボードショートカットを使う（Alt + Shift + G / F、Esc）"
+msgstr "キーボードショートカットを使う (Alt + Shift + G / F、Esc)"
 
 #: includes/class-mtp-rt-admin.php:289
 msgid "Remember each visitor's settings in their browser"
-msgstr "訪問者の設定をその人のブラウザに保存する"
+msgstr "訪問者の設定をその人のブラウザーに保存する"
 
 #: includes/class-mtp-rt-admin.php:290
 msgid "Keep the guide on when the visitor moves to another page in the same tab"
@@ -135,7 +135,7 @@ msgstr "同じタブで別のページに移動しても、ガイドを表示し
 
 #: includes/class-mtp-rt-admin.php:291
 msgid "Let visitors choose from fonts installed on their device (supported browsers only)"
-msgstr "訪問者の端末にインストールされたフォントから選べるようにする（対応ブラウザのみ）"
+msgstr "訪問者の端末にインストールされたフォントから選べるようにする (対応ブラウザーのみ)"
 
 #: includes/class-mtp-rt-admin.php:315
 msgid "CSS selector of the area where line spacing and font changes apply. Limiting it to the post content keeps the layout from breaking. Leave empty to apply to the whole page."
@@ -151,7 +151,7 @@ msgstr "例: %s"
 #: includes/class-mtp-rt-admin.php:339
 #, php-format
 msgid "Height of the band (width in vertical writing mode). %1$d–%2$d px."
-msgstr "ガイドの高さ（縦書きのときは幅）。%1$d〜%2$d px。"
+msgstr "ガイドの高さ (縦書きのときは幅)。%1$d〜%2$d px。"
 
 #: includes/class-mtp-rt-admin.php:361
 #: includes/class-mtp-rt-options.php:281
@@ -160,7 +160,7 @@ msgstr "不透明度"
 
 #: includes/class-mtp-rt-admin.php:373
 msgid "Sharper text (overlay the guide with multiply blending)"
-msgstr "文字くっきり（ガイドを乗算で重ねる）"
+msgstr "文字くっきり (ガイドを乗算で重ねる)"
 
 #: includes/class-mtp-rt-admin.php:374
 msgid "Vertical writing mode"
@@ -169,7 +169,7 @@ msgstr "縦書き"
 #: includes/class-mtp-rt-admin.php:398
 #: includes/class-mtp-rt-options.php:304
 msgid "1x (default)"
-msgstr "1x（標準）"
+msgstr "1x (標準)"
 
 #. translators: %s: scale factor such as 1.5 or 2.
 #: includes/class-mtp-rt-admin.php:401
@@ -232,11 +232,11 @@ msgstr "✕ ガイドを終了"
 
 #: includes/class-mtp-rt-options.php:278
 msgid "Guide height (px) and color"
-msgstr "ガイドの高さ(px)と色"
+msgstr "ガイドの高さ (px) と色"
 
 #: includes/class-mtp-rt-options.php:279
 msgid "Guide width (px) and color"
-msgstr "ガイドの幅(px)と色"
+msgstr "ガイドの幅 (px) と色"
 
 #: includes/class-mtp-rt-options.php:282
 msgid "Sharper text"
@@ -268,7 +268,7 @@ msgstr "インストール済みフォントから選ぶ"
 
 #: includes/class-mtp-rt-options.php:292
 msgid "Loading fonts… (allow access if your browser asks)"
-msgstr "フォントを読み込んでいます…（許可を求められたら「許可」を選んでください）"
+msgstr "フォントを読み込んでいます… (許可を求められたら「許可」を選んでください)"
 
 #: includes/class-mtp-rt-options.php:293
 msgid "Could not load the font list. Please type a font name."
@@ -284,7 +284,7 @@ msgstr "フォントを絞り込む"
 
 #: includes/class-mtp-rt-options.php:296
 msgid "Recommended (UD fonts)"
-msgstr "おすすめ（UD フォント）"
+msgstr "おすすめ (UD フォント)"
 
 #: includes/class-mtp-rt-options.php:297
 msgid "All fonts"
@@ -292,7 +292,7 @@ msgstr "すべてのフォント"
 
 #: includes/class-mtp-rt-options.php:298
 msgid "(Use the site's font)"
-msgstr "（サイトのフォントのまま）"
+msgstr "(サイトのフォントのまま)"
 
 #: includes/class-mtp-rt-options.php:299
 msgid "Reset to defaults"
@@ -304,16 +304,16 @@ msgstr "ショートカット"
 
 #: includes/class-mtp-rt-options.php:301
 msgid "Show / hide guide"
-msgstr "ガイドの表示／終了"
+msgstr "ガイドの表示 / 終了"
 
 #: includes/class-mtp-rt-options.php:302
 msgid "Expand / restore guide"
-msgstr "ガイドを広げる／戻す"
+msgstr "ガイドを広げる / 戻す"
 
 #. Plugin Name of the plugin
 #: mtp-reading-tracker.php
 msgid "MTP Reading Tracker – Reading Guide for Dyslexia"
-msgstr "MTP Reading Tracker – 読字障害（ディスレクシア）のための読字ガイド"
+msgstr "MTP Reading Tracker – 読字障害 (ディスレクシア) のための読字ガイド"
 
 #. Plugin URI of the plugin
 #: mtp-reading-tracker.php
@@ -323,7 +323,7 @@ msgstr ""
 #. Description of the plugin
 #: mtp-reading-tracker.php
 msgid "Helps visitors with dyslexia and other reading difficulties keep their place: the page is dimmed except for a reading band that follows the pointer."
-msgstr "ディスレクシア（読字障害）など、文章を目で追うのが難しい訪問者が、読んでいる行を見失わないようにする読字ガイド（リーディングトラッカー）を追加します。"
+msgstr "ディスレクシア (読字障害) など、文章を目で追うのが難しい訪問者が、読んでいる行を見失わないようにする読字ガイド (リーディングトラッカー) を追加します。"
 
 #. Author of the plugin
 #: mtp-reading-tracker.php

@@ -14,7 +14,7 @@ msgstr ""
 #. Short description.
 #, gp-priority: high
 msgid "Helps visitors with dyslexia and other reading difficulties keep their place: the page is dimmed except for a reading band that follows the pointer."
-msgstr "読みたい行の周りを隠すことで、集中しやすく疲れにくい読字環境を手軽に作ることができます。ディスレクシア（読字障害）や視覚過敏などで読むのがつらい方、ADHD／ASD などで集中が続きにくい方の利用も想定しています。"
+msgstr "読みたい行の周りを隠すことで、集中しやすく疲れにくい読字環境を手軽に作ることができます。ディスレクシア (読字障害) や視覚過敏などで読むのがつらい方、ADHD/ASD などで集中が続きにくい方の利用も想定しています。"
 
 #. Plugin name.
 #, gp-priority: high
@@ -23,7 +23,7 @@ msgstr "MTP リーディングトラッカー – 集中して読める読字サ
 
 #. Found in faq paragraph.
 msgid "Use the <code>mtp_rt_enabled</code> filter (return <code>false</code> to disable it on the current request), and the <code>mtp_rt_library_options</code> filter to change the options passed to <code>ReadingTracker.init()</code>."
-msgstr "<code>mtp_rt_enabled</code> フィルターを使います（<code>false</code> を返すと、そのリクエストではガイドを読み込みません）。<code>ReadingTracker.init()</code> に渡すオプションは、<code>mtp_rt_library_options</code> フィルターで変更できます。"
+msgstr "<code>mtp_rt_enabled</code> フィルターを使います (<code>false</code> を返すと、そのリクエストではガイドを読み込みません)。<code>ReadingTracker.init()</code> に渡すオプションは、<code>mtp_rt_library_options</code> フィルターで変更できます。"
 
 #. Found in faq paragraph.
 msgid "By default, line spacing and font changes apply to the whole page. Set \"Content area\" to a selector that matches only your post content, for example <code>.entry-content, .wp-block-post-content</code>, which fits most classic and block themes."
@@ -31,11 +31,11 @@ msgstr "初期設定では、行間とフォントの変更はページ全体に
 
 #. Found in faq paragraph.
 msgid "The text size is changed by scaling the root font size (<code>html { font-size }</code>). If your theme sets font sizes in fixed <code>px</code>, the text will not get larger."
-msgstr "文字サイズは、ルートのフォントサイズ（<code>html { font-size }</code>）を変えることで大きくしています。テーマがフォントサイズを <code>px</code> で固定している場合、文字は大きくなりません。"
+msgstr "文字サイズは、ルートのフォントサイズ (<code>html { font-size }</code>) を変えることで大きくしています。テーマがフォントサイズを <code>px</code> で固定している場合、文字は大きくなりません。"
 
 #. Found in faq header.
 msgid "Can I control where the guide appears from code?"
-msgstr "ガイドを表示する場所をコードで制御できますか？"
+msgstr "ガイドを表示する場所をコードで制御できますか ?"
 
 #. Found in faq header.
 msgid "The layout breaks when line spacing or font is changed."
@@ -55,15 +55,15 @@ msgstr "プラグインを有効化します。"
 
 #. Found in installation list item.
 msgid "Install the plugin from Plugins &gt; Add New, or upload the <code>mtp-reading-tracker</code> folder to <code>/wp-content/plugins/</code>."
-msgstr "プラグイン &gt; 新規プラグインを追加 からインストールするか、<code>mtp-reading-tracker</code> フォルダーを <code>/wp-content/plugins/</code> にアップロードします。"
+msgstr "「プラグイン &gt; 新規プラグインを追加」からインストールするか、<code>mtp-reading-tracker</code> フォルダーを <code>/wp-content/plugins/</code> にアップロードします。"
 
 #. Found in description paragraph.
 msgid "This plugin bundles <a href=\"https://github.com/MT-planning/reading-tracker\">@mt-planning/reading-tracker</a> (MIT License, © MT-planning, Ltd.). <code>assets/js/reading-tracker.js</code> is its unminified source build; <code>assets/js/reading-tracker.min.js</code> is the minified version that is loaded on the front end."
-msgstr "このプラグインには <a href=\"https://github.com/MT-planning/reading-tracker\">@mt-planning/reading-tracker</a>（MIT ライセンス、© MT-planning, Ltd.）を同梱しています。<code>assets/js/reading-tracker.js</code> は圧縮していないソースのビルド、<code>assets/js/reading-tracker.min.js</code> はフロントエンドで読み込む圧縮版です。"
+msgstr "このプラグインには <a href=\"https://github.com/MT-planning/reading-tracker\">@mt-planning/reading-tracker</a> (MIT ライセンス、© MT-planning, Ltd.) を同梱しています。<code>assets/js/reading-tracker.js</code> は圧縮していないソースのビルド、<code>assets/js/reading-tracker.min.js</code> はフロントエンドで読み込む圧縮版です。"
 
 #. Found in description paragraph.
 msgid "This plugin does not collect personal data, does not use cookies and does not send anything to external servers. Visitors' own guide settings are stored only in their browser (localStorage and sessionStorage)."
-msgstr "このプラグインは個人情報を収集せず、Cookie も使わず、外部のサーバーに何も送信しません。訪問者が変えたガイドの設定は、その訪問者のブラウザー（localStorage と sessionStorage）にだけ保存されます。"
+msgstr "このプラグインは個人情報を収集せず、Cookie も使わず、外部のサーバーに何も送信しません。訪問者が変えたガイドの設定は、その訪問者のブラウザー (localStorage と sessionStorage) にだけ保存されます。"
 
 #. Found in description paragraph.
 msgid "The guide is drawn in its own Shadow DOM, so it does not interfere with your theme's styles. The script is bundled with the plugin; nothing is loaded from external servers."
@@ -99,7 +99,7 @@ msgstr "ガイドを表示する場所: すべてのページ、または選ん�
 
 #. Found in description list item.
 msgid "Keyboard shortcuts: Alt + Shift + G (show / hide), Alt + Shift + F (full screen), Esc (hide)"
-msgstr "キーボードショートカット: Alt + Shift + G（表示／終了）、Alt + Shift + F（全画面）、Esc（終了）"
+msgstr "キーボードショートカット: Alt + Shift + G (表示 / 終了)、Alt + Shift + F (全画面)、Esc (終了)"
 
 #. Found in description list item.
 msgid "Text size, line spacing and font of the post content"
@@ -107,11 +107,11 @@ msgstr "文字サイズ・行間・フォント"
 
 #. Found in description list item.
 msgid "Vertical writing mode (for Japanese vertical text)"
-msgstr "縦書きモード（日本語の縦書きの文章用）"
+msgstr "縦書きモード (日本語の縦書きの文章用)"
 
 #. Found in description list item.
 msgid "\"Sharper text\" mode (multiply blending)"
-msgstr "「文字くっきり」モード（乗算で重ねる）"
+msgstr "「文字くっきり」モード (乗算で重ねる)"
 
 #. Found in description list item.
 msgid "Height and color of the reading band, color and opacity of the mask"
