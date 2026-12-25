@@ -2,9 +2,9 @@
 Contributors: junyabuki
 Tags: accessibility, reading, reading guide, dyslexia, a11y
 Requires at least: 6.3
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 0.1.0
+Stable tag: 0.2.0
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,7 +16,10 @@ MTP Reading Tracker adds a small button to your site. Visitors who find long tex
 
 Visitors can adjust the guide from its panel:
 
-* Height and color of the reading band, color and opacity of the mask
+* Four color themes, or your own colors and opacity for the reading band and the mask
+* Thickness of the reading band
+* Line-by-line mode (beta): move one line at a time with the arrow keys or on-screen buttons
+* Double-click the band to keep it in place
 * "Sharper text" mode (multiply blending)
 * Vertical writing mode (for Japanese vertical text)
 * Text size, line spacing and font of the post content
@@ -60,6 +63,15 @@ By default, line spacing and font changes apply to the whole page. Set "Content 
 Use the `mtp_rt_enabled` filter (return `false` to disable it on the current request), and the `mtp_rt_library_options` filter to change the options passed to `ReadingTracker.init()`.
 
 == Changelog ==
+
+= 0.2.0 =
+* Bundles @mt-planning/reading-tracker 0.2.0.
+* New: four color themes, with a "Customize" section for your own colors.
+* New: line-by-line mode (beta), off by default. It can be turned on in the guide panel or on the settings screen.
+* New: double-click the reading band to keep it in place. Move the pointer out of the band and back to release it.
+* Changed: clicking the guide button opens the panel and also turns the guide on.
+* Changed: new initial colors and band size (50 px). If you have already saved the settings screen, your values are kept.
+* Changed: the reading band can now be up to 800 px.
 
 = 0.1.0 =
 * First release. Bundles @mt-planning/reading-tracker 0.1.1.

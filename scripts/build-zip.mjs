@@ -1,6 +1,6 @@
 // 配布用 zip（build/reading-tracker-<version>.zip）を作る。
 // 入れるのは git で管理しているファイルのうち、.distignore に書いていないものだけ。
-// 中身はコミット前の作業ツリーの内容になる（未追跡のファイルは入らない）。
+// 中身はコミット前の作業ツリーの内容になる。入れるべき未追跡のファイルがあれば、入れ忘れを防ぐため中断する。
 import { execFileSync } from "node:child_process";
 import { copyFileSync, mkdirSync, readFileSync, rmSync } from "node:fs";
 import { dirname, join } from "node:path";
@@ -23,10 +23,14 @@ const patterns = readFileSync(join(root, ".distignore"), "utf8")
   .map((p) => new RegExp(`^${p.replace(/[.+?^${}()|[\]\\]/g, "\\$&").replace(/\*/g, "[^/]*")}$`));
 const ignored = (file) => file.split("/").some((part) => patterns.some((re) => re.test(part)));
 
-const files = execFileSync("git", ["ls-files", "-z"], { cwd: root, encoding: "utf8" })
-  .split("\0")
-  .filter(Boolean)
-  .filter((f) => !ignored(f));
+const list = (...args) =>
+  execFileSync("git", ["ls-files", "-z", ...args], { cwd: root, encoding: "utf8" })
+    .split("\0")
+    .filter(Boolean)
+    .filter((f) => !ignored(f));
+const untracked = list("--others", "--exclude-standard");
+if (untracked.length) throw new Error(`git add していないファイルがあります: ${untracked.join(", ")}`);
+const files = list();
 
 rmSync(stageDir, { recursive: true, force: true });
 for (const f of files) {

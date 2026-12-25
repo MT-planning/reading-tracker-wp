@@ -45,6 +45,10 @@ class MTP_RT_Admin {
 			. 'function sync(){var all=false;radios.forEach(function(r){if(r.checked&&r.value==="everywhere"){all=true;}});'
 			. 'boxes.forEach(function(b){b.disabled=all;});}'
 			. 'radios.forEach(function(r){r.addEventListener("change",sync);});sync();'
+			// Theme buttons: copy the theme's colors into the color fields below.
+			. 'document.querySelectorAll("[data-mtp-rt-theme]").forEach(function(b){b.addEventListener("click",function(){'
+			. 'JSON.parse(b.getAttribute("data-mtp-rt-theme")).forEach(function(v,i){'
+			. 'document.getElementById(["mtp_rt_gapColor","mtp_rt_gapOpacity","mtp_rt_overlayColor","mtp_rt_overlayOpacity"][i]).value=v;});});});'
 			. '})();'
 		);
 	}
@@ -119,6 +123,7 @@ class MTP_RT_Admin {
 			array( __CLASS__, 'section_defaults' ),
 			self::PAGE
 		);
+		add_settings_field( 'theme', __( 'Guide theme', 'mtp-reading-tracker' ), array( __CLASS__, 'field_theme' ), self::PAGE, 'mtp_rt_defaults' );
 		add_settings_field(
 			'gapPx',
 			__( 'Reading band size', 'mtp-reading-tracker' ),
@@ -322,23 +327,44 @@ class MTP_RT_Admin {
 	}
 
 	/**
+	 * Theme buttons. They only fill in the color fields; the theme itself is not saved.
+	 */
+	public static function field_theme() {
+		$labels = array(
+			'filter-green'  => __( 'Filter (green)', 'mtp-reading-tracker' ),
+			'filter-yellow' => __( 'Filter (yellow)', 'mtp-reading-tracker' ),
+			'mask-green'    => __( 'Mask (green)', 'mtp-reading-tracker' ),
+			'mask-yellow'   => __( 'Mask (yellow)', 'mtp-reading-tracker' ),
+		);
+		foreach ( MTP_RT_Options::library_values()['presets'] as $id => $colors ) {
+			printf(
+				'<button type="button" class="button" data-mtp-rt-theme="%1$s">%2$s</button> ',
+				esc_attr( wp_json_encode( $colors ) ),
+				esc_html( isset( $labels[ $id ] ) ? $labels[ $id ] : $id )
+			);
+		}
+		echo '<p class="description">' . esc_html__( 'Choose a theme to fill in the colors below. You can then adjust them.', 'mtp-reading-tracker' ) . '</p>';
+	}
+
+	/**
 	 * Reading band size.
 	 */
 	public static function field_gap() {
-		$o = MTP_RT_Options::get();
+		$o   = MTP_RT_Options::get();
+		$max = MTP_RT_Options::library_values()['gapMax'];
 		printf(
 			'<input type="number" class="small-text" id="mtp_rt_gapPx" name="%1$s" value="%2$d" min="%3$d" max="%4$d" step="1"> px',
 			esc_attr( self::name( 'gapPx' ) ),
 			(int) $o['gapPx'],
 			(int) MTP_RT_Options::GAP_MIN,
-			(int) MTP_RT_Options::GAP_MAX
+			(int) $max
 		);
 		echo '<p class="description">' . esc_html(
 			sprintf(
 				/* translators: 1: minimum, 2: maximum (pixels). */
 				__( 'Height of the band (width in vertical writing mode). %1$d–%2$d px.', 'mtp-reading-tracker' ),
 				MTP_RT_Options::GAP_MIN,
-				MTP_RT_Options::GAP_MAX
+				$max
 			)
 		) . '</p>';
 	}
@@ -357,20 +383,22 @@ class MTP_RT_Admin {
 			esc_attr( $o[ $args['color'] ] )
 		);
 		printf(
-			'<label>%1$s <input type="number" class="small-text" name="%2$s" value="%3$d" min="0" max="100" step="1"> %%</label>',
+			'<label>%1$s <input type="number" class="small-text" id="mtp_rt_%4$s" name="%2$s" value="%3$d" min="0" max="100" step="1"> %%</label>',
 			esc_html__( 'Opacity', 'mtp-reading-tracker' ),
 			esc_attr( self::name( $args['opacity'] ) ),
-			(int) $o[ $args['opacity'] ]
+			(int) $o[ $args['opacity'] ],
+			esc_attr( $args['opacity'] )
 		);
 	}
 
 	/**
-	 * Sharper text / vertical writing.
+	 * Sharper text / line-by-line mode / vertical writing.
 	 */
 	public static function field_modes() {
 		$o      = MTP_RT_Options::get();
 		$labels = array(
 			'blendMultiply'   => __( 'Sharper text (overlay the guide with multiply blending)', 'mtp-reading-tracker' ),
+			'lineModeEnabled' => __( 'Line-by-line mode (beta): move one line at a time with the arrow keys or on-screen buttons', 'mtp-reading-tracker' ),
 			'verticalWriting' => __( 'Vertical writing mode', 'mtp-reading-tracker' ),
 		);
 		echo '<fieldset><legend class="screen-reader-text">' . esc_html__( 'Options', 'mtp-reading-tracker' ) . '</legend>';

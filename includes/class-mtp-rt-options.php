@@ -18,7 +18,6 @@ class MTP_RT_Options {
 	const FONT_SIZES   = array( 100, 150, 200 );
 	const LINE_HEIGHTS = array( 100, 200, 400 );
 	const GAP_MIN      = 24;
-	const GAP_MAX      = 400;
 
 	/**
 	 * Library options that are plain on/off switches.
@@ -26,34 +25,50 @@ class MTP_RT_Options {
 	const SWITCHES = array( 'closeButton', 'shortcuts', 'persist', 'resume', 'fontPicker' );
 
 	/**
+	 * Values shared with the library: 'gapMax', 'defaults' and 'presets'
+	 * (theme ID => band color, band opacity, mask color, mask opacity).
+	 *
+	 * @return array
+	 */
+	public static function library_values() {
+		static $values = null;
+		if ( null === $values ) {
+			$values = require MTP_RT_DIR . 'includes/library-values.php';
+		}
+		return $values;
+	}
+
+	/**
 	 * Default settings. Guide values match the library's defaults.
 	 *
 	 * @return array
 	 */
 	public static function defaults() {
+		$guide = self::library_values()['defaults'];
 		return array(
 			// Where the guide is available.
-			'display'          => 'everywhere', // 'everywhere' | 'post_types'.
-			'post_types'       => array( 'post', 'page' ),
+			'display'           => 'everywhere', // 'everywhere' | 'post_types'.
+			'post_types'        => array( 'post', 'page' ),
 			// Library options.
-			'position'         => 'bottom-right',
-			'closeButton'      => true,
-			'shortcuts'        => true,
-			'persist'          => true,
-			'resume'           => true,
-			'fontPicker'       => true,
-			'contentSelector'  => '', // Empty = whole page.
+			'position'          => 'bottom-right',
+			'closeButton'       => true,
+			'shortcuts'         => true,
+			'persist'           => true,
+			'resume'            => true,
+			'fontPicker'        => true,
+			'contentSelector'   => '', // Empty = whole page.
 			// Initial guide settings (visitors' saved settings take precedence).
-			'gapPx'            => 120,
-			'gapColor'         => '#8fb89a',
-			'gapOpacity'       => 25,
-			'overlayColor'     => '#0f172a',
-			'overlayOpacity'   => 85,
-			'blendMultiply'    => false,
-			'verticalWriting'  => false,
-			'fontSizePercent'  => 100,
+			'gapPx'             => $guide['gapPx'],
+			'gapColor'          => $guide['gapColor'],
+			'gapOpacity'        => $guide['gapOpacity'],
+			'overlayColor'      => $guide['overlayColor'],
+			'overlayOpacity'    => $guide['overlayOpacity'],
+			'blendMultiply'     => $guide['blendMultiply'],
+			'lineModeEnabled'   => $guide['lineModeEnabled'],
+			'verticalWriting'   => false,
+			'fontSizePercent'   => 100,
 			'lineHeightPercent' => 100,
-			'fontFamily'       => '',
+			'fontFamily'        => '',
 		);
 	}
 
@@ -110,6 +125,7 @@ class MTP_RT_Options {
 			$out[ $key ] = ! empty( $input[ $key ] );
 		}
 		$out['blendMultiply']   = ! empty( $input['blendMultiply'] );
+		$out['lineModeEnabled'] = ! empty( $input['lineModeEnabled'] );
 		$out['verticalWriting'] = ! empty( $input['verticalWriting'] );
 
 		$out['contentSelector'] = isset( $input['contentSelector'] )
@@ -117,7 +133,7 @@ class MTP_RT_Options {
 			: $d['contentSelector'];
 
 		$out['gapPx'] = isset( $input['gapPx'] ) && is_numeric( $input['gapPx'] )
-			? min( self::GAP_MAX, max( self::GAP_MIN, (int) round( (float) $input['gapPx'] ) ) )
+			? min( self::library_values()['gapMax'], max( self::GAP_MIN, (int) round( (float) $input['gapPx'] ) ) )
 			: $d['gapPx'];
 
 		foreach ( array( 'gapColor', 'overlayColor' ) as $key ) {
@@ -227,13 +243,14 @@ class MTP_RT_Options {
 		$o = self::get();
 
 		$lib = array(
-			'position'        => $o['position'],
-			'contentSelector' => '' !== $o['contentSelector'] ? $o['contentSelector'] : 'body',
-			'settings'        => array(
+			'position'          => $o['position'],
+			'contentSelector'   => '' !== $o['contentSelector'] ? $o['contentSelector'] : 'body',
+			'settings'          => array(
 				'gapPx'                 => (int) $o['gapPx'],
 				'gapColor'              => self::rgba( $o['gapColor'], $o['gapOpacity'] ),
 				'overlayColor'          => self::rgba( $o['overlayColor'], $o['overlayOpacity'] ),
 				'blendMultiply'         => (bool) $o['blendMultiply'],
+				'lineModeEnabled'       => (bool) $o['lineModeEnabled'],
 				'verticalWriting'       => (bool) $o['verticalWriting'],
 				'pageFontSizePercent'   => (int) $o['fontSizePercent'],
 				'pageLineHeightPercent' => (int) $o['lineHeightPercent'],
@@ -267,41 +284,53 @@ class MTP_RT_Options {
 	 */
 	public static function messages() {
 		return array(
-			'launcher'        => __( 'Open reading guide settings', 'mtp-reading-tracker' ),
-			'panelTitle'      => __( 'Reading Tracker', 'mtp-reading-tracker' ),
-			'closePanel'      => __( 'Close settings', 'mtp-reading-tracker' ),
-			'start'           => __( 'Show guide', 'mtp-reading-tracker' ),
-			'stop'            => __( 'Hide guide', 'mtp-reading-tracker' ),
-			'fitOn'           => __( 'Expand guide to full screen', 'mtp-reading-tracker' ),
-			'fitOff'          => __( 'Restore guide size', 'mtp-reading-tracker' ),
-			'closeGuide'      => __( '✕ Hide guide', 'mtp-reading-tracker' ),
-			'gap'             => __( 'Guide height (px) and color', 'mtp-reading-tracker' ),
-			'gapVertical'     => __( 'Guide width (px) and color', 'mtp-reading-tracker' ),
-			'mask'            => __( 'Mask color', 'mtp-reading-tracker' ),
-			'opacity'         => __( 'Opacity', 'mtp-reading-tracker' ),
-			'blend'           => __( 'Sharper text', 'mtp-reading-tracker' ),
-			'writing'         => __( 'Writing mode', 'mtp-reading-tracker' ),
-			'horizontal'      => __( 'Horizontal', 'mtp-reading-tracker' ),
-			'vertical'        => __( 'Vertical', 'mtp-reading-tracker' ),
-			'fontSize'        => __( 'Text size', 'mtp-reading-tracker' ),
-			'lineHeight'      => __( 'Line spacing', 'mtp-reading-tracker' ),
-			'layoutNote'      => __( '* Some sites may not display correctly.', 'mtp-reading-tracker' ),
-			'font'            => __( 'Font', 'mtp-reading-tracker' ),
-			'fontPlaceholder' => __( 'e.g. Verdana', 'mtp-reading-tracker' ),
-			'loadFonts'       => __( 'Choose from installed fonts', 'mtp-reading-tracker' ),
-			'loadingFonts'    => __( 'Loading fonts… (allow access if your browser asks)', 'mtp-reading-tracker' ),
-			'fontsFailed'     => __( 'Could not load the font list. Please type a font name.', 'mtp-reading-tracker' ),
-			'fontsEmpty'      => __( 'No fonts were found.', 'mtp-reading-tracker' ),
-			'fontFilter'      => __( 'Filter fonts', 'mtp-reading-tracker' ),
-			'fontRecommended' => __( 'Recommended (UD fonts)', 'mtp-reading-tracker' ),
-			'fontAll'         => __( 'All fonts', 'mtp-reading-tracker' ),
-			'fontDefault'     => __( "(Use the site's font)", 'mtp-reading-tracker' ),
-			'reset'           => __( 'Reset to defaults', 'mtp-reading-tracker' ),
-			'shortcuts'       => __( 'Shortcuts', 'mtp-reading-tracker' ),
-			'shortcutGuide'   => __( 'Show / hide guide', 'mtp-reading-tracker' ),
-			'shortcutFit'     => __( 'Expand / restore guide', 'mtp-reading-tracker' ),
-			'shortcutEsc'     => __( 'Hide guide', 'mtp-reading-tracker' ),
-			'scaleNormal'     => __( '1x (default)', 'mtp-reading-tracker' ),
+			'launcher'          => __( 'Open reading guide settings', 'mtp-reading-tracker' ),
+			'panelTitle'        => __( 'Reading Tracker', 'mtp-reading-tracker' ),
+			'closePanel'        => __( 'Close settings', 'mtp-reading-tracker' ),
+			'start'             => __( 'Show guide', 'mtp-reading-tracker' ),
+			'stop'              => __( 'Hide guide', 'mtp-reading-tracker' ),
+			'fitOn'             => __( 'Expand guide to full screen', 'mtp-reading-tracker' ),
+			'fitOff'            => __( 'Restore guide size', 'mtp-reading-tracker' ),
+			'closeGuide'        => __( '✕ Hide guide', 'mtp-reading-tracker' ),
+			'theme'             => __( 'Guide theme', 'mtp-reading-tracker' ),
+			'themeFilterGreen'  => __( 'Filter (green)', 'mtp-reading-tracker' ),
+			'themeFilterYellow' => __( 'Filter (yellow)', 'mtp-reading-tracker' ),
+			'themeMaskGreen'    => __( 'Mask (green)', 'mtp-reading-tracker' ),
+			'themeMaskYellow'   => __( 'Mask (yellow)', 'mtp-reading-tracker' ),
+			'customize'         => __( 'Customize', 'mtp-reading-tracker' ),
+			'gapColor'          => __( 'Guide color', 'mtp-reading-tracker' ),
+			'mask'              => __( 'Mask color', 'mtp-reading-tracker' ),
+			'thickness'         => __( 'Guide thickness', 'mtp-reading-tracker' ),
+			'thin'              => __( 'Thin', 'mtp-reading-tracker' ),
+			'thick'             => __( 'Thick', 'mtp-reading-tracker' ),
+			'opacity'           => __( 'Opacity', 'mtp-reading-tracker' ),
+			'blend'             => __( 'Sharper text', 'mtp-reading-tracker' ),
+			'lineMode'          => __( 'Line-by-line mode (beta)', 'mtp-reading-tracker' ),
+			'prevLine'          => __( 'Previous line', 'mtp-reading-tracker' ),
+			'nextLine'          => __( 'Next line', 'mtp-reading-tracker' ),
+			'writing'           => __( 'Writing mode', 'mtp-reading-tracker' ),
+			'horizontal'        => __( 'Horizontal', 'mtp-reading-tracker' ),
+			'vertical'          => __( 'Vertical', 'mtp-reading-tracker' ),
+			'fontSize'          => __( 'Text size', 'mtp-reading-tracker' ),
+			'lineHeight'        => __( 'Line spacing', 'mtp-reading-tracker' ),
+			'layoutNote'        => __( '* Some sites may not display correctly.', 'mtp-reading-tracker' ),
+			'font'              => __( 'Font', 'mtp-reading-tracker' ),
+			'fontPlaceholder'   => __( 'e.g. Verdana', 'mtp-reading-tracker' ),
+			'loadFonts'         => __( 'Choose from installed fonts', 'mtp-reading-tracker' ),
+			'loadingFonts'      => __( 'Loading fonts… (allow access if your browser asks)', 'mtp-reading-tracker' ),
+			'fontsFailed'       => __( 'Could not load the font list. Please type a font name.', 'mtp-reading-tracker' ),
+			'fontsEmpty'        => __( 'No fonts were found.', 'mtp-reading-tracker' ),
+			'fontFilter'        => __( 'Filter fonts', 'mtp-reading-tracker' ),
+			'fontRecommended'   => __( 'Recommended (UD fonts)', 'mtp-reading-tracker' ),
+			'fontAll'           => __( 'All fonts', 'mtp-reading-tracker' ),
+			'fontDefault'       => __( "(Use the site's font)", 'mtp-reading-tracker' ),
+			'reset'             => __( 'Reset to defaults', 'mtp-reading-tracker' ),
+			'shortcuts'         => __( 'Shortcuts', 'mtp-reading-tracker' ),
+			'shortcutGuide'     => __( 'Show / hide guide', 'mtp-reading-tracker' ),
+			'shortcutFit'       => __( 'Expand / restore guide', 'mtp-reading-tracker' ),
+			'shortcutEsc'       => __( 'Hide guide', 'mtp-reading-tracker' ),
+			'shortcutLine'      => __( 'Previous / next line (line-by-line mode)', 'mtp-reading-tracker' ),
+			'scaleNormal'       => __( '1x (default)', 'mtp-reading-tracker' ),
 		);
 	}
 }

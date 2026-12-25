@@ -1,6 +1,6 @@
 {
   "name": "reading-tracker-wp",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "description": "WordPress plugin bundling @mt-planning/reading-tracker.",
   "license": "GPL-2.0-or-later",
@@ -19,6 +19,6 @@
     "zip": "node scripts/build-zip.mjs"
   },
   "devDependencies": {
-    "@mt-planning/reading-tracker": "0.1.1"
+    "@mt-planning/reading-tracker": "0.2.0"
   }
 }

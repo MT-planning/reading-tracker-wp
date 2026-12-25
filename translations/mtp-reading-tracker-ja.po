@@ -1,189 +1,247 @@
 msgid ""
 msgstr ""
+"Content-Transfer-Encoding: 8bit\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language: ja\n"
+"Language-Team: Japanese\n"
+"Last-Translator: MT-planning, Ltd.\n"
+"MIME-Version: 1.0\n"
+"PO-Revision-Date: 2026-12-25T07:44:57+00:00\n"
+"POT-Creation-Date: 2026-11-28T09:01:30+00:00\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
 "Project-Id-Version: MTP Reading Tracker 0.1.0\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/mtp-reading-tracker\n"
-"Last-Translator: MT-planning, Ltd.\n"
-"Language-Team: Japanese\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
-"Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-28T09:01:30+00:00\n"
-"PO-Revision-Date: 2026-11-04 00:00+0900\n"
-"Language: ja\n"
-"Plural-Forms: nplurals=1; plural=0;\n"
 "X-Domain: mtp-reading-tracker\n"
 
-#: includes/class-mtp-rt-meta-box.php:32
-#: includes/class-mtp-rt-options.php:271
-msgid "Reading Tracker"
-msgstr "Reading Tracker"
+#. Plugin Name of the plugin
+#: mtp-reading-tracker.php:3
+msgid "MTP Reading Tracker – Reading Guide for Dyslexia"
+msgstr "MTP Reading Tracker – 読字障害 (ディスレクシア) のための読字ガイド"
 
-#: includes/class-mtp-rt-admin.php:73
+#. Plugin URI of the plugin
+#: mtp-reading-tracker.php:4
+msgid "https://reading-tracker.app/"
+msgstr ""
+
+#. Description of the plugin
+#: mtp-reading-tracker.php:5
+msgid "Helps visitors with dyslexia and other reading difficulties keep their place: the page is dimmed except for a reading band that follows the pointer."
+msgstr "ディスレクシア (読字障害) など、文章を目で追うのが難しい訪問者が、読んでいる行を見失わないようにする読字ガイド (リーディングトラッカー) を追加します。"
+
+#. Author of the plugin
+#: mtp-reading-tracker.php:9
+msgid "MT-planning, Ltd."
+msgstr ""
+
+#: includes/class-mtp-rt-admin.php:61
+#: includes/class-mtp-rt-admin.php:62
+msgid "MTP Reading Tracker"
+msgstr "MTP Reading Tracker"
+
+#: includes/class-mtp-rt-admin.php:77
 msgid "Settings"
 msgstr "設定"
 
-#: includes/class-mtp-rt-admin.php:93
+#: includes/class-mtp-rt-admin.php:97
 msgid "Display"
 msgstr "表示"
 
-#: includes/class-mtp-rt-admin.php:97
-#: includes/class-mtp-rt-admin.php:240
+#: includes/class-mtp-rt-admin.php:101
+#: includes/class-mtp-rt-admin.php:245
 msgid "Where to show"
 msgstr "表示する場所"
 
-#: includes/class-mtp-rt-admin.php:100
+#: includes/class-mtp-rt-admin.php:104
 msgid "Button position"
 msgstr "ボタンの位置"
 
-#: includes/class-mtp-rt-admin.php:106
-#: includes/class-mtp-rt-admin.php:293
+#: includes/class-mtp-rt-admin.php:110
+#: includes/class-mtp-rt-admin.php:298
 msgid "Features"
 msgstr "機能"
 
-#: includes/class-mtp-rt-admin.php:109
+#: includes/class-mtp-rt-admin.php:113
 msgid "Content area"
 msgstr "本文の範囲"
 
-#: includes/class-mtp-rt-admin.php:118
+#: includes/class-mtp-rt-admin.php:122
 msgid "Initial guide settings"
 msgstr "ガイドの初期設定"
 
-#: includes/class-mtp-rt-admin.php:124
+#: includes/class-mtp-rt-admin.php:126
+#: includes/class-mtp-rt-options.php:295
+msgid "Guide theme"
+msgstr "ガイドのテーマ"
+
+#: includes/class-mtp-rt-admin.php:129
 msgid "Reading band size"
 msgstr "ガイドの大きさ"
 
-#: includes/class-mtp-rt-admin.php:132
+#: includes/class-mtp-rt-admin.php:137
 msgid "Reading band color"
 msgstr "ガイドの色"
 
-#: includes/class-mtp-rt-admin.php:144
-#: includes/class-mtp-rt-options.php:280
+#: includes/class-mtp-rt-admin.php:149
+#: includes/class-mtp-rt-options.php:302
 msgid "Mask color"
 msgstr "マスクの色"
 
-#: includes/class-mtp-rt-admin.php:154
-#: includes/class-mtp-rt-admin.php:376
+#: includes/class-mtp-rt-admin.php:159
+#: includes/class-mtp-rt-admin.php:404
 msgid "Options"
 msgstr "オプション"
 
-#: includes/class-mtp-rt-admin.php:157
-#: includes/class-mtp-rt-options.php:286
+#: includes/class-mtp-rt-admin.php:162
+#: includes/class-mtp-rt-options.php:314
 msgid "Text size"
 msgstr "文字サイズ"
 
-#: includes/class-mtp-rt-admin.php:169
-#: includes/class-mtp-rt-options.php:287
+#: includes/class-mtp-rt-admin.php:174
+#: includes/class-mtp-rt-options.php:315
 msgid "Line spacing"
 msgstr "行間"
 
-#: includes/class-mtp-rt-admin.php:181
-#: includes/class-mtp-rt-options.php:289
+#: includes/class-mtp-rt-admin.php:186
+#: includes/class-mtp-rt-options.php:317
 msgid "Font"
 msgstr "フォント"
 
-#: includes/class-mtp-rt-admin.php:230
+#: includes/class-mtp-rt-admin.php:235
 msgid "These are the values visitors see first. Each visitor can change them in the guide panel, and their own settings are saved in their browser."
 msgstr "訪問者が最初に使うときの値です。訪問者はガイドのパネルで自由に変更でき、変更した設定はその人のブラウザーに保存されます。"
 
-#: includes/class-mtp-rt-admin.php:243
+#: includes/class-mtp-rt-admin.php:248
 msgid "All pages"
 msgstr "すべてのページ"
 
-#: includes/class-mtp-rt-admin.php:247
+#: includes/class-mtp-rt-admin.php:252
 msgid "Only on single pages of these content types:"
 msgstr "次の投稿タイプの個別ページだけ:"
 
-#: includes/class-mtp-rt-admin.php:257
+#: includes/class-mtp-rt-admin.php:262
 msgid "You can also show or hide the guide on an individual post or page from its edit screen."
 msgstr "投稿・固定ページごとの表示 / 非表示は、それぞれの編集画面でも設定できます。"
 
-#: includes/class-mtp-rt-admin.php:268
+#: includes/class-mtp-rt-admin.php:273
 msgid "Bottom right"
 msgstr "右下"
 
-#: includes/class-mtp-rt-admin.php:269
+#: includes/class-mtp-rt-admin.php:274
 msgid "Bottom left"
 msgstr "左下"
 
-#: includes/class-mtp-rt-admin.php:270
+#: includes/class-mtp-rt-admin.php:275
 msgid "Top right"
 msgstr "右上"
 
-#: includes/class-mtp-rt-admin.php:271
+#: includes/class-mtp-rt-admin.php:276
 msgid "Top left"
 msgstr "左上"
 
-#: includes/class-mtp-rt-admin.php:278
+#: includes/class-mtp-rt-admin.php:283
 msgid "Corner of the screen where the guide button appears."
 msgstr "ガイドのボタンを表示する画面の位置です。"
 
-#: includes/class-mtp-rt-admin.php:287
+#: includes/class-mtp-rt-admin.php:292
 msgid "Show a \"Hide guide\" button at the top of the screen while the guide is on"
 msgstr "ガイドの表示中、画面上部に「ガイドを終了」ボタンを出す"
 
-#: includes/class-mtp-rt-admin.php:288
+#: includes/class-mtp-rt-admin.php:293
 msgid "Enable keyboard shortcuts (Alt + Shift + G / F, Esc)"
 msgstr "キーボードショートカットを使う (Alt + Shift + G / F、Esc)"
 
-#: includes/class-mtp-rt-admin.php:289
+#: includes/class-mtp-rt-admin.php:294
 msgid "Remember each visitor's settings in their browser"
 msgstr "訪問者の設定をその人のブラウザーに保存する"
 
-#: includes/class-mtp-rt-admin.php:290
+#: includes/class-mtp-rt-admin.php:295
 msgid "Keep the guide on when the visitor moves to another page in the same tab"
 msgstr "同じタブで別のページに移動しても、ガイドを表示したままにする"
 
-#: includes/class-mtp-rt-admin.php:291
+#: includes/class-mtp-rt-admin.php:296
 msgid "Let visitors choose from fonts installed on their device (supported browsers only)"
 msgstr "訪問者の端末にインストールされたフォントから選べるようにする (対応ブラウザーのみ)"
 
-#: includes/class-mtp-rt-admin.php:315
+#: includes/class-mtp-rt-admin.php:320
 msgid "CSS selector of the area where line spacing and font changes apply. Limiting it to the post content keeps the layout from breaking. Leave empty to apply to the whole page."
 msgstr "行間とフォントの変更を反映する範囲の CSS セレクターです。本文に限定するとレイアウトが崩れにくくなります。空欄にするとページ全体に反映します。"
 
 #. translators: %s: example CSS selector.
-#: includes/class-mtp-rt-admin.php:318
+#: includes/class-mtp-rt-admin.php:323
 #, php-format
 msgid "Example: %s"
 msgstr "例: %s"
 
+#: includes/class-mtp-rt-admin.php:334
+#: includes/class-mtp-rt-options.php:296
+msgid "Filter (green)"
+msgstr "フィルター (緑)"
+
+#: includes/class-mtp-rt-admin.php:335
+#: includes/class-mtp-rt-options.php:297
+msgid "Filter (yellow)"
+msgstr "フィルター (黄)"
+
+#: includes/class-mtp-rt-admin.php:336
+#: includes/class-mtp-rt-options.php:298
+msgid "Mask (green)"
+msgstr "マスク (緑)"
+
+#: includes/class-mtp-rt-admin.php:337
+#: includes/class-mtp-rt-options.php:299
+msgid "Mask (yellow)"
+msgstr "マスク (黄)"
+
+#: includes/class-mtp-rt-admin.php:346
+msgid "Choose a theme to fill in the colors below. You can then adjust them."
+msgstr "テーマを選ぶと、下の色と不透明度に反映されます。そのあと個別に調整できます。"
+
 #. translators: 1: minimum, 2: maximum (pixels).
-#: includes/class-mtp-rt-admin.php:339
+#: includes/class-mtp-rt-admin.php:365
 #, php-format
 msgid "Height of the band (width in vertical writing mode). %1$d–%2$d px."
 msgstr "ガイドの高さ (縦書きのときは幅)。%1$d〜%2$d px。"
 
-#: includes/class-mtp-rt-admin.php:361
-#: includes/class-mtp-rt-options.php:281
+#: includes/class-mtp-rt-admin.php:387
+#: includes/class-mtp-rt-options.php:306
 msgid "Opacity"
 msgstr "不透明度"
 
-#: includes/class-mtp-rt-admin.php:373
+#: includes/class-mtp-rt-admin.php:400
 msgid "Sharper text (overlay the guide with multiply blending)"
 msgstr "文字くっきり (ガイドを乗算で重ねる)"
 
-#: includes/class-mtp-rt-admin.php:374
+#: includes/class-mtp-rt-admin.php:401
+msgid "Line-by-line mode (beta): move one line at a time with the arrow keys or on-screen buttons"
+msgstr "1行モード (ベータ): 矢印キーや画面のボタンで1行ずつ送る"
+
+#: includes/class-mtp-rt-admin.php:402
 msgid "Vertical writing mode"
 msgstr "縦書き"
 
-#: includes/class-mtp-rt-admin.php:398
-#: includes/class-mtp-rt-options.php:304
+#: includes/class-mtp-rt-admin.php:426
+#: includes/class-mtp-rt-options.php:333
 msgid "1x (default)"
 msgstr "1x (標準)"
 
 #. translators: %s: scale factor such as 1.5 or 2.
-#: includes/class-mtp-rt-admin.php:401
+#: includes/class-mtp-rt-admin.php:429
 #, php-format
 msgid "%sx"
 msgstr "%sx"
 
-#: includes/class-mtp-rt-admin.php:422
+#: includes/class-mtp-rt-admin.php:450
 msgid "e.g. BIZ UDPGothic"
 msgstr "例: BIZ UDPGothic"
 
-#: includes/class-mtp-rt-admin.php:424
+#: includes/class-mtp-rt-admin.php:452
 msgid "Leave empty to keep the site's font. The font must be installed on the visitor's device or loaded by your theme."
 msgstr "空欄にするとサイトのフォントのままになります。指定するフォントは、訪問者の端末にインストールされているか、テーマで読み込まれている必要があります。"
+
+#: includes/class-mtp-rt-meta-box.php:32
+#: includes/class-mtp-rt-options.php:288
+msgid "Reading Tracker"
+msgstr "Reading Tracker"
 
 #: includes/class-mtp-rt-meta-box.php:49
 msgid "Follow the site setting"
@@ -201,136 +259,139 @@ msgstr "読字ガイドを表示しない"
 msgid "Reading guide on this page"
 msgstr "このページの読字ガイド"
 
-#: includes/class-mtp-rt-options.php:270
+#: includes/class-mtp-rt-options.php:287
 msgid "Open reading guide settings"
 msgstr "読字ガイドの設定を開く"
 
-#: includes/class-mtp-rt-options.php:272
+#: includes/class-mtp-rt-options.php:289
 msgid "Close settings"
 msgstr "設定を閉じる"
 
-#: includes/class-mtp-rt-options.php:273
+#: includes/class-mtp-rt-options.php:290
 msgid "Show guide"
 msgstr "ガイドを表示"
 
-#: includes/class-mtp-rt-options.php:274
-#: includes/class-mtp-rt-options.php:303
+#: includes/class-mtp-rt-options.php:291
+#: includes/class-mtp-rt-options.php:331
 msgid "Hide guide"
 msgstr "ガイドを終了"
 
-#: includes/class-mtp-rt-options.php:275
+#: includes/class-mtp-rt-options.php:292
 msgid "Expand guide to full screen"
 msgstr "ガイドを画面いっぱいに広げる"
 
-#: includes/class-mtp-rt-options.php:276
+#: includes/class-mtp-rt-options.php:293
 msgid "Restore guide size"
 msgstr "ガイドの幅を戻す"
 
-#: includes/class-mtp-rt-options.php:277
+#: includes/class-mtp-rt-options.php:294
 msgid "✕ Hide guide"
 msgstr "✕ ガイドを終了"
 
-#: includes/class-mtp-rt-options.php:278
-msgid "Guide height (px) and color"
-msgstr "ガイドの高さ (px) と色"
+#: includes/class-mtp-rt-options.php:300
+msgid "Customize"
+msgstr "カスタマイズ"
 
-#: includes/class-mtp-rt-options.php:279
-msgid "Guide width (px) and color"
-msgstr "ガイドの幅 (px) と色"
+#: includes/class-mtp-rt-options.php:301
+msgid "Guide color"
+msgstr "ガイドの色"
 
-#: includes/class-mtp-rt-options.php:282
+#: includes/class-mtp-rt-options.php:303
+msgid "Guide thickness"
+msgstr "ガイドの太さ"
+
+#: includes/class-mtp-rt-options.php:304
+msgid "Thin"
+msgstr "細い"
+
+#: includes/class-mtp-rt-options.php:305
+msgid "Thick"
+msgstr "太い"
+
+#: includes/class-mtp-rt-options.php:307
 msgid "Sharper text"
 msgstr "文字くっきり"
 
-#: includes/class-mtp-rt-options.php:283
+#: includes/class-mtp-rt-options.php:308
+msgid "Line-by-line mode (beta)"
+msgstr "1行モード (ベータ)"
+
+#: includes/class-mtp-rt-options.php:309
+msgid "Previous line"
+msgstr "前の行へ"
+
+#: includes/class-mtp-rt-options.php:310
+msgid "Next line"
+msgstr "次の行へ"
+
+#: includes/class-mtp-rt-options.php:311
 msgid "Writing mode"
 msgstr "組み方向"
 
-#: includes/class-mtp-rt-options.php:284
+#: includes/class-mtp-rt-options.php:312
 msgid "Horizontal"
 msgstr "横書き"
 
-#: includes/class-mtp-rt-options.php:285
+#: includes/class-mtp-rt-options.php:313
 msgid "Vertical"
 msgstr "縦書き"
 
-#: includes/class-mtp-rt-options.php:288
+#: includes/class-mtp-rt-options.php:316
 msgid "* Some sites may not display correctly."
 msgstr "※サイトによっては崩れる場合があります。"
 
-#: includes/class-mtp-rt-options.php:290
+#: includes/class-mtp-rt-options.php:318
 msgid "e.g. Verdana"
 msgstr "例: BIZ UDPGothic"
 
-#: includes/class-mtp-rt-options.php:291
+#: includes/class-mtp-rt-options.php:319
 msgid "Choose from installed fonts"
 msgstr "インストール済みフォントから選ぶ"
 
-#: includes/class-mtp-rt-options.php:292
+#: includes/class-mtp-rt-options.php:320
 msgid "Loading fonts… (allow access if your browser asks)"
 msgstr "フォントを読み込んでいます… (許可を求められたら「許可」を選んでください)"
 
-#: includes/class-mtp-rt-options.php:293
+#: includes/class-mtp-rt-options.php:321
 msgid "Could not load the font list. Please type a font name."
 msgstr "フォント一覧を取得できませんでした。フォント名を入力してください。"
 
-#: includes/class-mtp-rt-options.php:294
+#: includes/class-mtp-rt-options.php:322
 msgid "No fonts were found."
 msgstr "取得できたフォントがありません。"
 
-#: includes/class-mtp-rt-options.php:295
+#: includes/class-mtp-rt-options.php:323
 msgid "Filter fonts"
 msgstr "フォントを絞り込む"
 
-#: includes/class-mtp-rt-options.php:296
+#: includes/class-mtp-rt-options.php:324
 msgid "Recommended (UD fonts)"
 msgstr "おすすめ (UD フォント)"
 
-#: includes/class-mtp-rt-options.php:297
+#: includes/class-mtp-rt-options.php:325
 msgid "All fonts"
 msgstr "すべてのフォント"
 
-#: includes/class-mtp-rt-options.php:298
+#: includes/class-mtp-rt-options.php:326
 msgid "(Use the site's font)"
 msgstr "(サイトのフォントのまま)"
 
-#: includes/class-mtp-rt-options.php:299
+#: includes/class-mtp-rt-options.php:327
 msgid "Reset to defaults"
 msgstr "設定を初期値に戻す"
 
-#: includes/class-mtp-rt-options.php:300
+#: includes/class-mtp-rt-options.php:328
 msgid "Shortcuts"
 msgstr "ショートカット"
 
-#: includes/class-mtp-rt-options.php:301
+#: includes/class-mtp-rt-options.php:329
 msgid "Show / hide guide"
 msgstr "ガイドの表示 / 終了"
 
-#: includes/class-mtp-rt-options.php:302
+#: includes/class-mtp-rt-options.php:330
 msgid "Expand / restore guide"
 msgstr "ガイドを広げる / 戻す"
 
-#. Plugin Name of the plugin
-#: mtp-reading-tracker.php
-msgid "MTP Reading Tracker – Reading Guide for Dyslexia"
-msgstr "MTP Reading Tracker – 読字障害 (ディスレクシア) のための読字ガイド"
-
-#. Plugin URI of the plugin
-#: mtp-reading-tracker.php
-msgid "https://reading-tracker.app/"
-msgstr ""
-
-#. Description of the plugin
-#: mtp-reading-tracker.php
-msgid "Helps visitors with dyslexia and other reading difficulties keep their place: the page is dimmed except for a reading band that follows the pointer."
-msgstr "ディスレクシア (読字障害) など、文章を目で追うのが難しい訪問者が、読んでいる行を見失わないようにする読字ガイド (リーディングトラッカー) を追加します。"
-
-#. Author of the plugin
-#: mtp-reading-tracker.php
-msgid "MT-planning, Ltd."
-msgstr ""
-
-#: includes/class-mtp-rt-admin.php:57
-#: includes/class-mtp-rt-admin.php:58
-msgid "MTP Reading Tracker"
-msgstr "MTP Reading Tracker"
+#: includes/class-mtp-rt-options.php:332
+msgid "Previous / next line (line-by-line mode)"
+msgstr "前 / 次の行へ (1行モード)"
