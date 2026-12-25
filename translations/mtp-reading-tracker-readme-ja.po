@@ -114,8 +114,20 @@ msgid "\"Sharper text\" mode (multiply blending)"
 msgstr "「文字くっきり」モード (乗算で重ねる)"
 
 #. Found in description list item.
-msgid "Height and color of the reading band, color and opacity of the mask"
-msgstr "読字ガイドの高さと色、マスクの色と不透明度"
+msgid "Four color themes, or your own colors and opacity for the reading band and the mask"
+msgstr "4種類のカラーテーマ、または読字ガイドとマスクの色・不透明度の個別設定"
+
+#. Found in description list item.
+msgid "Thickness of the reading band"
+msgstr "読字ガイドの太さ"
+
+#. Found in description list item.
+msgid "Line-by-line mode (beta): move one line at a time with the arrow keys or on-screen buttons"
+msgstr "1行モード (ベータ): 矢印キーや画面のボタンで1行ずつ送る"
+
+#. Found in description list item.
+msgid "Double-click the band to keep it in place"
+msgstr "ダブルクリックで読字ガイドの位置を固定"
 
 #. Found in description header.
 msgid "Third-party library"
@@ -124,6 +136,41 @@ msgstr "サードパーティのライブラリ"
 #. Found in description header.
 msgid "Privacy"
 msgstr "プライバシー"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Bundles @mt-planning/reading-tracker 0.2.0."
+msgstr "@mt-planning/reading-tracker 0.2.0 を同梱。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "New: four color themes, with a \"Customize\" section for your own colors."
+msgstr "追加: 4種類のカラーテーマ。「カスタマイズ」で好きな色にも変更できます。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "New: line-by-line mode (beta), off by default. It can be turned on in the guide panel or on the settings screen."
+msgstr "追加: 1行モード (ベータ)。初期設定ではオフです。ガイドの設定パネルまたは管理画面の設定でオンにできます。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "New: double-click the reading band to keep it in place. Move the pointer out of the band and back to release it."
+msgstr "追加: 読字ガイドをダブルクリックすると、その位置に固定できます。ポインターを読字ガイドの外に出してから戻すと、固定が解除されます。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Changed: clicking the guide button opens the panel and also turns the guide on."
+msgstr "変更: ガイドのボタンをクリックすると、設定パネルが開くと同時に読字ガイドも表示されるようになりました。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Changed: new initial colors and band size (50 px). If you have already saved the settings screen, your values are kept."
+msgstr "変更: 色と読字ガイドの太さ (50px) の初期値を新しくしました。すでに設定画面で保存している場合は、その値が引き継がれます。"
+
+#. Found in changelog list item.
+#, gp-priority: low
+msgid "Changed: the reading band can now be up to 800 px."
+msgstr "変更: 読字ガイドの太さを最大800px まで広げられるようになりました。"
 
 #. Found in changelog list item.
 #, gp-priority: low
